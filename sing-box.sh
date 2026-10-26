@@ -80,12 +80,12 @@ function generate_amneziawg() {
         wget -q https://raw.githubusercontent.com/sengshinlee/awg2sing-tun2socks5/refs/heads/main/templates/amneziawg/server/ubuntu/sing-tun2socks5/config.ipv4.obfs.json5 -P /etc/sing-box
         wget -q https://raw.githubusercontent.com/sengshinlee/awg2sing-tun2socks5/refs/heads/main/templates/amneziawg/server/ubuntu/sing-tun2socks5/config.obfs.json5 -P /etc/sing-box
 
-        sed '22i PreUp = ip -4 rule add iif awg0 lookup 2022 priority 8990 >/dev/null 2>&1 || true\
+        sed '31i PreUp = ip -4 rule add iif awg0 lookup 2022 priority 8990 >/dev/null 2>&1 || true\
 PreUp = ip -6 rule add iif awg0 lookup 2022 priority 8990 >/dev/null 2>&1 || true\
 PreUp = sing-box run -c /etc/sing-box/config.obfs.json5 & >/dev/null 2>&1' ${SERVER_AWG_IF_CONF_ROOT_DIR}/awg0.conf | \
         tee ${SERVER_AWG_IF_CONF_ROOT_DIR}/awg0.sing-box.conf >/dev/null 2>&1
 
-        sed -i '45i PostDown = ip -4 rule del iif awg0 lookup 2022 priority 8990 >/dev/null 2>&1 || true\
+        sed -i '54i PostDown = ip -4 rule del iif awg0 lookup 2022 priority 8990 >/dev/null 2>&1 || true\
 PostDown = ip -6 rule del iif awg0 lookup 2022 priority 8990 >/dev/null 2>&1 || true\
 PostDown = pkill -15 -f "sing-box run -c /etc/sing-box/config.obfs.json5"' ${SERVER_AWG_IF_CONF_ROOT_DIR}/awg0.sing-box.conf >/dev/null 2>&1
 
@@ -96,11 +96,11 @@ PostDown = pkill -15 -f "sing-box run -c /etc/sing-box/config.obfs.json5"' ${SER
     else
         wget -q https://raw.githubusercontent.com/sengshinlee/awg2sing-tun2socks5/refs/heads/main/templates/amneziawg/server/ubuntu/sing-tun2socks5/config.ipv4.obfs.json5 -O /etc/sing-box/config.obfs.json5
 
-        sed '24i PreUp = ip -4 rule add iif awg0 lookup 2022 priority 8990 >/dev/null 2>&1 || true\
+        sed '33i PreUp = ip -4 rule add iif awg0 lookup 2022 priority 8990 >/dev/null 2>&1 || true\
 PreUp = sing-box run -c /etc/sing-box/config.obfs.json5 & >/dev/null 2>&1' ${SERVER_AWG_IF_CONF_ROOT_DIR}/awg0.conf | \
         tee ${SERVER_AWG_IF_CONF_ROOT_DIR}/awg0.sing-box.conf >/dev/null 2>&1
 
-        sed -i '36i PostDown = ip -4 rule del iif awg0 lookup 2022 priority 8990 >/dev/null 2>&1 || true\
+        sed -i '45i PostDown = ip -4 rule del iif awg0 lookup 2022 priority 8990 >/dev/null 2>&1 || true\
 PostDown = pkill -15 -f "sing-box run -c /etc/sing-box/config.obfs.json5"' ${SERVER_AWG_IF_CONF_ROOT_DIR}/awg0.sing-box.conf >/dev/null 2>&1
     fi
 
