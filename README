@@ -1,0 +1,56 @@
+Description
+  A bash script for Ubuntu designed to seamlessly integrate the advantages of AmneziaWG 2.0, sing-box, and SOCKS5, so you can tunnel all you desire, mainly by providing user custom configuration templates for sing-box (Version: v1.15.0-alpha.13).
+
+Features
+  - Only support "sing-box-1.15.0-alpha.13-linux"
+  - Combine the advantages of WireGuard-like VPN protocol, sing-box naked core and SOCKS5 protocol
+
+  + Install sing-box on Ubuntu Linux via dpkg
+      - Command: curl -fsSL https://sing-box.app/install.sh | sh -s -- --version 1.15.0-alpha.13
+
+  + Provide a JSON Schema Draft 2020-12 for configuration files, compatible editors can use it for completion and validation
+      - JSON Schema URL: https://sing-box.sagernet.org/schema.json
+
+  - Support the sing-box dashboard using the sing-box API service, which provides a gRPC server for the sing-box server
+
+  + NIC forwarding
+      + Virtual NIC: (awg0.sing-box -2-> sing-tun0) -2-> Proxy: socks5 -2-> Physical NIC
+          + tun2tun
+              - awg2sing-tun
+          + tun2socks
+              - sing-tun2socks5
+
+  - Combine "sengshinlee/amneziawg3x/tree/v2.0" with it to use
+
+  + Generate a "awg0.sing-box.conf"
+      + AmneziaWG configuration files directory is "/etc/amnezia/amneziawg"
+          - awg0.conf
+          - awg0.sing-box.conf
+      + Use the sing-box subcommand as a hook for awg-quick(8)
+          - sing-box run -c /etc/sing-box/config[.ipv4].obfs.json5
+
+  - Provide two sing-box user custom configuration templates on Ubuntu Linux Server platform
+
+  + Support two cron schedules
+      - /usr/local/bin/awg-quick-cron.sh
+      - /usr/local/bin/sing-box-run-cron.sh
+
+  - Support both IPv4-only and dual-stack
+
+  + Support sing-box naked core on Ubuntu Linux, macOS and Windows platforms
+      - sing-box naked core
+      - sing-box API
+      - sing-box dashboard
+
+Directory Tree
+.
+|-- LICENSE
+|-- README
+|-- sing-box.sh
+`-- templates
+    `-- amneziawg
+        `-- server
+            `-- ubuntu
+                `-- sing-tun2socks5
+                    |-- config.ipv4.obfs.json5
+                    `-- config.obfs.json5
