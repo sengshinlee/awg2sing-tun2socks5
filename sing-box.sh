@@ -35,7 +35,7 @@ function install() {
            [ "${HOSTNAME}" == "ap-east-1a" ] || \
            [ "${HOSTNAME}" == "azure" ] || \
            [ "${HOSTNAME}" == "gcp" ]; then
-            curl -fsSL https://sing-box.app/install.sh | sh -s -- --version 1.15.0-alpha.17 >/dev/null 2>&1
+            curl -fsSL https://sing-box.app/install.sh | sh -s -- --version 1.15.0-alpha.18 >/dev/null 2>&1
         else
             echo "WARNING: The hostname must be one of the following:"
             echo "  - pikvm"
@@ -195,7 +195,7 @@ USAGE
 
 OPTION
     -h, --help                Show help manual
-    -i, --install             Install "sing-box-1.15.0-alpha.17-linux"
+    -i, --install             Install "sing-box-1.15.0-alpha.18-linux"
     -ga, --generate-amneziawg Generate 3[/2] files: "awg0.sing-box.conf" and "config[.ipv4].obfs.json5"
     -r, --remove              Uninstall sing-box and remove all configuration files
     -aa, --add-amneziawg      Add a "awg-quick up awg0.sing-box" cron schedule
